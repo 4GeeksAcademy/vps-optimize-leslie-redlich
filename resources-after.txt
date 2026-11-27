@@ -1,0 +1,63 @@
+==============================================================
+ VPS bc-vps-686 — Recursos DESPUÉS de la optimización (after)
+==============================================================
+
+ESTADO: El VPS bc-vps-686 está LISTO para los despliegues de la compañía.
+Acceso realizado por SSH como root. Se desactivaron los servicios
+innecesarios siguiendo la lección del curso (sin comandos destructivos).
+
+--------------------------------------------------------------
+ Sistema operativo
+--------------------------------------------------------------
+$ hostname
+bc-vps-686
+
+$ cat /etc/os-release | head -4
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+
+$ uname -r
+5.15.0-204-generic
+
+$ uptime
+ 22:42:32 up 1 day, 19:36,  1 user,  load average: 0.02, 0.12, 0.07
+
+--------------------------------------------------------------
+ Memoria (after)
+--------------------------------------------------------------
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           957Mi       152Mi       114Mi       3.0Mi       690Mi       654Mi
+Swap:             0B          0B          0B
+
+--------------------------------------------------------------
+ Disco (after)
+--------------------------------------------------------------
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            96M  984K   95M   2% /run
+/dev/vda1        25G  3.0G   22G  13% /
+tmpfs           479M     0  479M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/vda15      105M  6.1M   99M   6% /boot/efi
+tmpfs            96M  4.0K   96M   1% /run/user/0
+
+--------------------------------------------------------------
+ Comparación de memoria antes / después
+--------------------------------------------------------------
+              before     after     diferencia
+RAM usada     174Mi      152Mi     -22Mi
+Disponible    624Mi      654Mi     +30Mi
+Swap          0B         0B        (sin swap configurado)
+Carga (1/5/15 min) tras optimizar: 0.02 / 0.12 / 0.07
+
+--------------------------------------------------------------
+ Resumen para el CTO
+--------------------------------------------------------------
+- SO: Ubuntu 22.04.5 LTS (kernel 5.15.0-204-generic).
+- RAM total: 957Mi, con 654Mi disponibles tras optimizar.
+- Disco raíz (/dev/vda1): 25G total, 3.0G usados, 22G libres (13%).
+- Carga del sistema prácticamente nula.
+- El VPS está listo para recibir los despliegues de la compañía.
